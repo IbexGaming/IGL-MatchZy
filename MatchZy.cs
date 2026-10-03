@@ -96,12 +96,17 @@ namespace MatchZy
         // SQLite/MySQL Database
         private Database database = new();
 
+        public AdvertMessageManager AdvertMessages { get; private set; } = null!;
+
         public override void Load(bool hotReload)
         {
             Task.Run(ProcessEventQueueAsync);
 
             LoadAdmins();
+            AdvertMessages = new AdvertMessageManager(this);
 
+            LoadAdmins();
+            
             database.InitializeDatabase(ModuleDirectory);
 
             // This sets default config ConVars
