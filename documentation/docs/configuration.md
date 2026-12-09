@@ -87,6 +87,9 @@ Example: `matchzy_demo_upload_url "https://your-website.com/upload-endpoint"` <b
 ####`matchzy_demo_delete_after_upload`
 :   Whether to delete the local demo file after it was successfully [uploaded](../gotv#automatic-upload). The demo is kept if the upload fails.<br>**`Default: false`**
 
+####`matchzy_demo_hide_player_chat`
+:   Whether to keep `player_chat` game events (all chat and team chat) out of GOTV and recorded demos. Players still see chat in-game and chat commands still work. Chat lines sent as `SayText2` are not affected.<br>**`Default: false`**
+
 ####`matchzy_kick_when_no_match_loaded`
 :   Whether to kick all clients and prevent anyone from joining the server if no match is loaded. This means if server is in match mode, a match needs to be set-up using `matchzy_loadmatch`/`matchzy_loadmatch_url` to load and configure a match.<br>**`Default: false`**
 
