@@ -79,6 +79,7 @@ public partial class MatchZy
             AdvertMessages.Center(
                 player,
                 "matchzy.advertisement.playerconnected",
+                AdvertOptions.Timed(5),
                 player.PlayerName
             );
 
