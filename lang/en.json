@@ -155,5 +155,10 @@
   "matchzy.pracc.damage": "{red}{0}{default} damage to {lightblue}{1}{default}({green}{2}{default} health)",
   "matchzy.pracc.blind": "{lightblue}{0}{default} has been blinded for {green}{1}{default}s",
 
-  "matchzy.advertisement.playerconnected": "This server is powered by the Ibex Gaming League"
+  "matchzy.advertisement.playerconnected": "This server is powered by Ibex Gaming League",
+  "matchzy.advertisement.ready": "You are ready !",
+  "matchzy.advertisement.notready": "You are NOT ready !",
+  "matchzy.advertisement.matchpaused": "{0} has paused the match.",
+  "matchzy.advertisement.matchpausedadmin": "Admin has paused the match.",
+  "matchzy.advertisement.veto" : "Veto in progress."
 }
