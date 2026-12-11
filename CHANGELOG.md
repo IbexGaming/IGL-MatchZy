@@ -1,5 +1,13 @@
 # MatchZy Changelog
 
+# Unreleased
+
+- Fixed `first_kills_t`, `first_kills_ct`, `first_deaths_t`, `first_deaths_ct`, `team_kills`, `suicides`, `knife_kills`, `flash_assists`, `friendlies_flashed` and `1k` always being 0 in the player stats sent with `round_end`. See [Round Stats](documentation/docs/events_and_forwards.md#round-stats) for the rules.
+- Added `matchzy_friendly_flash_min_duration_seconds` cvar, the minimum blind duration for a team flash to count towards `friendlies_flashed` (Default: `0`)
+- Fixed `round_end` `round_time` always being 0. It is now the milliseconds from the end of freeze time to the round result.
+- Added `bomb_site` to `round_end`: `"a"` or `"b"` if the bomb was planted in that round, `""` otherwise.
+- KAST, trade kills and the stats above are now stored in round backups, so restoring a backup after a plugin reload or server crash brings them back.
+
 # 0.12.1
 
 ### November 16, 2026

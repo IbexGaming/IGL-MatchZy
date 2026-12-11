@@ -68,4 +68,26 @@ The `trade_kills` and `kast` fields in the player stats of the `round_end` event
 - A round is scored when the next round starts, so that deaths in the post-round delay count. `kast` in a `round_end` event therefore covers the rounds before that one. The last round of a map is scored at map end, and it is included in the final stats written to the database and CSV.
 - Only non-bot players on T or CT when the round is scored get it counted. A player who disconnects before then gets nothing for that round.
 - Restoring a round backup rewinds `trade_kills` and `kast` to the restored round.
-- The values are kept in memory only. A plugin reload or server crash mid-match resets them, and so does a match reset.
+- The values are stored in round backups, so restoring a backup after a plugin reload or server crash brings them back. A match reset clears them.
+
+### Round Stats
+
+These fields in the player stats of the `round_end` event are counted per round and follow these rules:
+
+- Tracking only runs while the match is live. Warmup, knife round and practice are ignored.
+- Deaths in the post-round delay count towards the round that just ended.
+- `first_kills_t` / `first_kills_ct`: the first kill of an enemy in the round, by the side the killer is on. Team kills and suicides never count as the first kill.
+- `first_deaths_t` / `first_deaths_ct`: the victim of that first kill, by the side the victim is on.
+- `team_kills`: killing a teammate.
+- `suicides`: dying without an enemy or teammate killer, e.g. the `kill` command, fall damage or own grenade. Dying to the bomb explosion is not a suicide.
+- `knife_kills`: killing an enemy with a knife.
+- `flash_assists`: listed as flash assister on an enemy's death.
+- `friendlies_flashed`: blinding a teammate for at least [`matchzy_friendly_flash_min_duration_seconds`](configuration.md#matchzy_friendly_flash_min_duration_seconds) (default 0, every team flash counts).
+- `1k`: the number of rounds with exactly one enemy kill.
+- Bots are not counted. They still take the first kill of a round from everyone else.
+- Restoring a round backup rewinds these to the restored round. They are stored in round backups like KAST and trades.
+
+`round_end` also carries:
+
+- `round_time`: milliseconds from the end of freeze time to the round result. `0` if the round ended before freeze time was over.
+- `bomb_site`: `"a"` or `"b"` if the bomb was planted in that round, `""` otherwise. Read from the map's bomb target that the bomb was planted on.
