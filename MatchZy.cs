@@ -406,6 +406,7 @@ namespace MatchZy
                 (@event, info) =>
                 {
                     OnKastPlayerDeath(@event);
+                    OnRoundStatsPlayerDeath(@event);
 
                     // Setting money back to 16000 when a player dies in warmup
                     var player = @event.Userid;
@@ -669,6 +670,7 @@ namespace MatchZy
                 {
                     CCSPlayerController? player = @event.Userid;
                     CCSPlayerController? attacker = @event.Attacker;
+                    OnRoundStatsPlayerBlind(@event);
                     if (!isPractice)
                         return HookResult.Continue;
 

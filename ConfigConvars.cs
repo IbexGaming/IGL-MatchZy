@@ -48,6 +48,12 @@ namespace MatchZy
             5f
         );
 
+        public FakeConVar<float> friendlyFlashMinDurationSeconds = new(
+            "matchzy_friendly_flash_min_duration_seconds",
+            "Minimum blind duration in seconds for flashing a teammate to count towards friendlies_flashed. Default value: 0",
+            0f
+        );
+
         public FakeConVar<bool> everyoneIsAdmin = new(
             "matchzy_everyone_is_admin",
             "If set to true, all the players will have admin privilege. Default: false",
