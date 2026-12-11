@@ -267,6 +267,13 @@ webhooks:
                       description: The reason for the round ending. See https://github.com/roflmuffin/CounterStrikeSharp/blob/main/managed/CounterStrikeSharp.API/Modules/Entities/Constants/RoundEndReason.cs#L19.
                     winner:
                       $ref: "#/components/schemas/Winner"
+                    bomb_site:
+                      type: string
+                      enum:
+                        - a
+                        - b
+                        - ""
+                      description: The site the bomb was planted on in this round, or an empty string if it was not planted.
                     team1:
                       title: MatchZyStatsTeam
                       description: The stats for team 1.
