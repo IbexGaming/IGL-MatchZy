@@ -7,6 +7,7 @@ using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Commands;
 using CounterStrikeSharp.API.Modules.Cvars;
+using CounterStrikeSharp.API.Modules.Entities;
 using CounterStrikeSharp.API.Modules.Memory;
 using CounterStrikeSharp.API.Modules.Timers;
 using CounterStrikeSharp.API.Modules.Utils;
@@ -190,22 +191,6 @@ namespace MatchZy
             else
             {
                 int countOfReadyPlayers = playerReadyStatus.Count(kv => kv.Value == true);
-                /*if (isMatchSetup)
-                {
-                    // Server.PrintToChatAll($"{chatPrefix} Current ready players: {ChatColors.Green}{countOfReadyPlayers}{ChatColors.Default}");
-                    // PrintToAllChat(Localizer["matchzy.utility.readyplayers", countOfReadyPlayers]);
-                }
-                else
-                {
-                    // Server.PrintToChatAll($"{chatPrefix} Minimum ready players required {ChatColors.Green}{minimumReadyRequired}{ChatColors.Default}, current ready players: {ChatColors.Green}{countOfReadyPlayers}{ChatColors.Default}");
-                    PrintToAllChat(
-                        Localizer[
-                            "matchzy.utility.minimumreadyplayers",
-                            minimumReadyRequired,
-                            countOfReadyPlayers
-                        ]
-                    );
-                }*/
             }
         }
 

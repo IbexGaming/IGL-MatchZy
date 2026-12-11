@@ -6,7 +6,7 @@ namespace MatchZy;
 
 public partial class MatchZy
 {
-    public HookResult EventPlayerConnectFullHandler(
+    public async Task<HookResult> EventPlayerConnectFullHandler(
         EventPlayerConnectFull @event,
         GameEventInfo info
     )
@@ -83,22 +83,27 @@ public partial class MatchZy
                 player.PlayerName
             );
 
-            // Deprecated since using advertisement feature
-            /*if (
-                playerConnectMessage.Value.Trim() != ""
-                && playerConnectMessage.Value.Trim() != "\"\""
-            )
-            {
-                List<string> connectMessages = [.. playerConnectMessage.Value.Split("$$$")];
+            await Task.Delay(7000);
 
-                foreach (string message in connectMessages)
-                {
-                    PrintToPlayerChat(
-                        player,
-                        GetColorTreatedString(FormatCvarValue(message.Trim()))
-                    );
-                }
-            }*/
+            string textAdvert = "";
+
+            if (!player.IsValid || player.UserId is not int userId)
+                return HookResult.Continue;
+            else
+            {
+                textAdvert = "matchzy.advertisement.notready";
+            }
+
+            if (playerReadyStatus[player.UserId.Value])
+            {
+                textAdvert = "matchzy.advertisement.ready";
+            }
+            else
+            {
+                textAdvert = "matchzy.advertisement.notready";
+            }
+
+            AdvertMessages.Center(player, textAdvert, AdvertOptions.Persistent, player.PlayerName);
 
             return HookResult.Continue;
         }

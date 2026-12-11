@@ -106,7 +106,7 @@ namespace MatchZy
             AdvertMessages = new AdvertMessageManager(this);
 
             LoadAdmins();
-            
+
             database.InitializeDatabase(ModuleDirectory);
 
             // This sets default config ConVars
@@ -238,7 +238,10 @@ namespace MatchZy
                 { ".loadpos", OnLoadPosCommand },
             };
 
-            RegisterEventHandler<EventPlayerConnectFull>(EventPlayerConnectFullHandler);
+            RegisterEventHandler<EventPlayerConnectFull>(
+                (@event, info) =>
+                    EventPlayerConnectFullHandler(@event, info).GetAwaiter().GetResult()
+            );
             RegisterEventHandler<EventPlayerDisconnect>(EventPlayerDisconnectHandler);
             RegisterEventHandler<EventCsWinPanelRound>(
                 EventCsWinPanelRoundHandler,
