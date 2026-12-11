@@ -461,6 +461,8 @@ namespace MatchZy
                 }
             );
 
+            RegisterDemoChatPrivacyHooks();
+
             RegisterEventHandler<EventPlayerChat>(
                 (@event, info) =>
                 {

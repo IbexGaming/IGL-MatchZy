@@ -1,5 +1,9 @@
 # MatchZy Changelog
 
+# Unreleased
+
+- Added `matchzy_demo_hide_player_chat` cvar to keep `player_chat` events (all and team chat) out of GOTV and recorded demos (Default: `false`)
+
 # 0.12.1
 
 ### November 16, 2026
