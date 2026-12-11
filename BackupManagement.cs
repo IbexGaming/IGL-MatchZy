@@ -361,6 +361,33 @@ namespace MatchZy
                         JsonSerializer.Deserialize<Dictionary<ulong, int>>(savedBombDefuses)
                         ?? new();
                 }
+                // Backups made before per-round stats were stored don't have these keys
+                if (backupData.TryGetValue("kast_rounds", out var savedKastRounds))
+                {
+                    kastRounds =
+                        JsonSerializer.Deserialize<Dictionary<ulong, HashSet<int>>>(savedKastRounds)
+                        ?? new();
+                }
+                if (backupData.TryGetValue("trade_kills", out var savedTradeKills))
+                {
+                    tradeKillsByRound =
+                        JsonSerializer.Deserialize<Dictionary<ulong, Dictionary<int, int>>>(
+                            savedTradeKills
+                        ) ?? new();
+                }
+                if (backupData.TryGetValue("round_stats", out var savedRoundStats))
+                {
+                    roundStats =
+                        JsonSerializer.Deserialize<
+                            Dictionary<ulong, Dictionary<int, RoundStatsCounters>>
+                        >(savedRoundStats) ?? new();
+                }
+                if (backupData.TryGetValue("bomb_sites", out var savedBombSites))
+                {
+                    bombSiteByRound =
+                        JsonSerializer.Deserialize<Dictionary<int, string>>(savedBombSites)
+                        ?? new();
+                }
                 if (backupData.TryGetValue("TerroristTimeOuts", out var terroristTimeouts))
                 {
                     gameRules.TerroristTimeOuts = int.Parse(terroristTimeouts);
@@ -505,6 +532,10 @@ namespace MatchZy
                     { "CTTimeOuts", gameRules.CTTimeOuts.ToString() },
                     { "bomb_plants", JsonSerializer.Serialize(bombPlants) },
                     { "bomb_defuses", JsonSerializer.Serialize(bombDefuses) },
+                    { "kast_rounds", JsonSerializer.Serialize(kastRounds) },
+                    { "trade_kills", JsonSerializer.Serialize(tradeKillsByRound) },
+                    { "round_stats", JsonSerializer.Serialize(roundStats) },
+                    { "bomb_sites", JsonSerializer.Serialize(bombSiteByRound) },
                     { "match_loaded", isMatchSetup.ToString() },
                     { "match_config", GetMatchConfig() },
                     { "valve_backup", valveBackupContent },

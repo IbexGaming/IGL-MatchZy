@@ -23,10 +23,10 @@ public partial class MatchZy
     private readonly HashSet<ulong> kastDiedThisRound = new();
 
     // steamid -> round indices with KAST
-    private readonly Dictionary<ulong, HashSet<int>> kastRounds = new();
+    private Dictionary<ulong, HashSet<int>> kastRounds = new();
 
     // steamid -> round index -> trade kills in that round
-    private readonly Dictionary<ulong, Dictionary<int, int>> tradeKillsByRound = new();
+    private Dictionary<ulong, Dictionary<int, int>> tradeKillsByRound = new();
 
     private void OnKastRoundStart()
     {
