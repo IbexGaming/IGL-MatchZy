@@ -160,5 +160,7 @@
   "matchzy.advertisement.notready": "You are NOT ready",
   "matchzy.advertisement.matchpaused": "{0} has paused the match",
   "matchzy.advertisement.matchpausedadmin": "Admin has paused the match",
-  "matchzy.advertisement.veto" : "Veto in progress"
+  "matchzy.advertisement.veto" : "Veto in progress",
+  "matchzy.advertisement.knife" : "Knife round !",
+  "matchzy.advertisement.live" : "Match is live !"
 }
