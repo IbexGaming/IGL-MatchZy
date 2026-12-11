@@ -90,13 +90,17 @@ namespace MatchZy
                     if (playerReadyStatus[player.UserId.Value])
                     {
                         // player.PrintToChat($"{chatPrefix} You are already ready!");
-                        PrintToPlayerChat(player, Localizer["matchzy.ready.markedready"]);
+                        // PrintToPlayerChat(player, Localizer["matchzy.ready.markedready"]);
+
+                        ShowPlayerReadyStatus(player);
                     }
                     else
                     {
                         playerReadyStatus[player.UserId.Value] = true;
                         // player.PrintToChat($"{chatPrefix} {Localizer["matchzy.youareready"]}");
-                        PrintToPlayerChat(player, Localizer["matchzy.ready.markedready"]);
+                        //PrintToPlayerChat(player, Localizer["matchzy.ready.markedready"]);
+
+                        ShowPlayerReadyStatus(player);
                     }
                     CheckLiveRequired();
                     HandleClanTags();
@@ -121,12 +125,16 @@ namespace MatchZy
                     }
                     if (!playerReadyStatus[player.UserId.Value])
                     {
-                        PrintToPlayerChat(player, Localizer["matchzy.ready.markedunready"]);
+                        //PrintToPlayerChat(player, Localizer["matchzy.ready.markedunready"]);
+
+                        ShowPlayerReadyStatus(player);
                     }
                     else
                     {
                         playerReadyStatus[player.UserId.Value] = false;
-                        PrintToPlayerChat(player, Localizer["matchzy.ready.markedunready"]);
+                        //PrintToPlayerChat(player, Localizer["matchzy.ready.markedunready"]);
+
+                        ShowPlayerReadyStatus(player);
                     }
                     HandleClanTags();
                 }

@@ -2,6 +2,7 @@ using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Core.Translations;
 using CounterStrikeSharp.API.Modules.Timers;
+using Microsoft.Extensions.Logging;
 
 namespace MatchZy;
 
@@ -44,6 +45,11 @@ public sealed class AdvertHandle
 public class AdvertMessageManager
 {
     private readonly MatchZy _plugin;
+    private readonly Dictionary<ulong, string> _persistentMessages = [];
+    private readonly Dictionary<
+        ulong,
+        CounterStrikeSharp.API.Modules.Timers.Timer
+    > _persistentTimers = [];
 
     public AdvertMessageManager(MatchZy plugin)
     {
@@ -108,6 +114,16 @@ public class AdvertMessageManager
 
             case AdvertDurationMode.Persistent:
             {
+                var steamId = player.SteamID;
+
+                _persistentMessages[steamId] = message;
+
+                if (_persistentTimers.TryGetValue(steamId, out var existingTimer))
+                {
+                    existingTimer.Kill();
+                    _persistentTimers.Remove(steamId);
+                }
+
                 var timer = _plugin.AddTimer(
                     1.0f,
                     () =>
@@ -115,10 +131,15 @@ public class AdvertMessageManager
                         if (!player.IsValid)
                             return;
 
-                        player.PrintToCenter(message);
+                        if (_persistentMessages.TryGetValue(steamId, out var currentMessage))
+                        {
+                            player.PrintToCenter(currentMessage);
+                        }
                     },
                     TimerFlags.REPEAT
                 );
+
+                _persistentTimers[steamId] = timer;
 
                 return new AdvertHandle(timer);
             }
@@ -160,6 +181,24 @@ public class AdvertMessageManager
                 continue;
 
             Chat(player, key, args);
+        }
+    }
+
+    public void ClearPersistent(CCSPlayerController player)
+    {
+        var steamId = player.SteamID;
+
+        if (_persistentTimers.TryGetValue(steamId, out var timer))
+        {
+            timer.Kill();
+            _persistentTimers.Remove(steamId);
+        }
+
+        _persistentMessages.Remove(steamId);
+
+        if (player.IsValid)
+        {
+            player.PrintToCenter(" ");
         }
     }
 }

@@ -2555,5 +2555,22 @@ namespace MatchZy
                 spawnPosition.Teleport(player);
             }
         }
+
+        public void ShowPlayerReadyStatus(CCSPlayerController player)
+        {
+            AdvertMessages.ClearPersistent(player);
+
+            if (!player.IsValid || player.UserId is not int userId)
+            {
+                Log("Player invalid or UserId null");
+                return;
+            }
+
+            var advertKey = playerReadyStatus[userId]
+                ? "matchzy.advertisement.ready"
+                : "matchzy.advertisement.notready";
+
+            AdvertMessages.Center(player, advertKey, AdvertOptions.Persistent, player.PlayerName);
+        }
     }
 }

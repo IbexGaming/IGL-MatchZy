@@ -83,27 +83,16 @@ public partial class MatchZy
                 player.PlayerName
             );
 
-            await Task.Delay(7000);
+            AddTimer(
+                8.0f,
+                () =>
+                {
+                    if (!player.IsValid)
+                        return;
 
-            string textAdvert = "";
-
-            if (!player.IsValid || player.UserId is not int userId)
-                return HookResult.Continue;
-            else
-            {
-                textAdvert = "matchzy.advertisement.notready";
-            }
-
-            if (playerReadyStatus[player.UserId.Value])
-            {
-                textAdvert = "matchzy.advertisement.ready";
-            }
-            else
-            {
-                textAdvert = "matchzy.advertisement.notready";
-            }
-
-            AdvertMessages.Center(player, textAdvert, AdvertOptions.Persistent, player.PlayerName);
+                    ShowPlayerReadyStatus(player);
+                }
+            );
 
             return HookResult.Continue;
         }
