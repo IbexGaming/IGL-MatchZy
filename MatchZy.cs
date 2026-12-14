@@ -492,7 +492,10 @@ namespace MatchZy
                         player = playerData[playerUserId];
                     }
 
-                    if (isMatchLive && player != null)
+                    if (player == null)
+                        return HookResult.Continue;
+
+                    if (isMatchLive)
                     {
                         string chatSide =
                             player.TeamNum == 2 ? "t"
