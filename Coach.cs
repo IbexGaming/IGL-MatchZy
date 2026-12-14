@@ -99,7 +99,7 @@ public partial class MatchZy
             return;
         }
 
-        int freezeTime = ConVar.Find("mp_freezetime")!.GetPrimitiveValue<int>();
+        int freezeTime = ConVar<int>.Find("mp_freezetime")!.Value;
         freezeTime = freezeTime > 2 ? freezeTime : 2;
         coachKillTimer ??= AddTimer(freezeTime - 1f, KillCoaches);
 
@@ -303,12 +303,14 @@ public partial class MatchZy
         HashSet<CCSPlayerController> coaches = GetAllCoaches();
         if (IsWingmanMode() || coaches.Count == 0)
             return;
+#pragma warning disable CS0618 // ConVar<T> needs the type at compile time; these cvars are typed at runtime
         string suicidePenalty = GetConvarStringValue(ConVar.Find("mp_suicide_penalty"));
         string specFreezeTime = GetConvarStringValue(ConVar.Find("spec_freeze_time"));
         string specFreezeTimeLock = GetConvarStringValue(ConVar.Find("spec_freeze_time_lock"));
         string specFreezeDeathanim = GetConvarStringValue(
             ConVar.Find("spec_freeze_deathanim_time")
         );
+#pragma warning restore CS0618
         Server.ExecuteCommand(
             "mp_suicide_penalty 0;spec_freeze_time 0; spec_freeze_time_lock 0; spec_freeze_deathanim_time 0;"
         );
