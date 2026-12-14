@@ -200,6 +200,7 @@ public partial class MatchZy
         {
             if (!matchStarted)
                 return HookResult.Continue;
+            OnRoundStatsFreezeEnd();
             HashSet<CCSPlayerController> coaches = GetAllCoaches();
 
             foreach (var coach in coaches)
@@ -280,6 +281,7 @@ public partial class MatchZy
         if (isMatchLive && IsPlayerValid(@event.Userid))
             bombPlants[@event.Userid!.SteamID] =
                 bombPlants.GetValueOrDefault(@event.Userid!.SteamID) + 1;
+        OnRoundStatsBombPlanted(@event);
         return HookResult.Continue;
     }
 

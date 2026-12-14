@@ -478,6 +478,7 @@ namespace MatchZy
                 isRoundRestorePending = false;
                 playerHasTakenDamage = false;
                 ResetKast();
+                ResetRoundStats();
                 bombPlants.Clear();
                 bombDefuses.Clear();
 
@@ -1224,6 +1225,7 @@ namespace MatchZy
                 return;
             playerHasTakenDamage = false;
             OnKastRoundStart();
+            OnRoundStatsRoundStart();
             HandleCoaches();
             CreateMatchZyRoundDataBackup();
             InitPlayerDamageInfo();
@@ -1272,8 +1274,9 @@ namespace MatchZy
                         MapNumber = matchConfig.CurrentMapNumber,
                         RoundNumber = GetRoundNumer(),
                         Reason = @event.Reason,
-                        RoundTime = 0,
+                        RoundTime = GetCurrentRoundTimeMilliseconds(),
                         Winner = winner,
+                        BombSite = GetCurrentRoundBombSite(),
                         StatsTeam1 = new MatchZyStatsTeam(
                             matchzyTeam1.id,
                             matchzyTeam1.teamName,
@@ -2055,19 +2058,22 @@ namespace MatchZy
                         Kills = playerStats.Kills,
                         Deaths = playerStats.Deaths,
                         Assists = playerStats.Assists,
-                        FlashAssists = 0,
-                        TeamKills = 0,
-                        Suicides = 0,
+                        FlashAssists = SumRoundStats(steamid64, counters => counters.FlashAssists),
+                        TeamKills = SumRoundStats(steamid64, counters => counters.TeamKills),
+                        Suicides = SumRoundStats(steamid64, counters => counters.Suicides),
                         Damage = playerStats.Damage,
                         UtilityDamage = playerStats.UtilityDamage,
                         EnemiesFlashed = playerStats.EnemiesFlashed,
-                        FriendliesFlashed = 0,
-                        KnifeKills = 0,
+                        FriendliesFlashed = SumRoundStats(
+                            steamid64,
+                            counters => counters.FriendliesFlashed
+                        ),
+                        KnifeKills = SumRoundStats(steamid64, counters => counters.KnifeKills),
                         HeadshotKills = playerStats.HeadShotKills,
                         RoundsPlayed = roundsPlayed,
                         BombDefuses = bombDefuses.GetValueOrDefault(steamid64),
                         BombPlants = bombPlants.GetValueOrDefault(steamid64),
-                        Kills1 = 0,
+                        Kills1 = GetSingleKillRounds(steamid64),
                         Kills2 = playerStats.Enemy2Ks,
                         Kills3 = playerStats.Enemy3Ks,
                         Kills4 = playerStats.Enemy4Ks,
@@ -2077,10 +2083,13 @@ namespace MatchZy
                         OneV3s = 0,
                         OneV4s = 0,
                         OneV5s = 0,
-                        FirstKillsT = 0,
-                        FirstKillsCT = 0,
-                        FirstDeathsT = 0,
-                        FirstDeathsCT = 0,
+                        FirstKillsT = SumRoundStats(steamid64, counters => counters.FirstKillsT),
+                        FirstKillsCT = SumRoundStats(steamid64, counters => counters.FirstKillsCT),
+                        FirstDeathsT = SumRoundStats(steamid64, counters => counters.FirstDeathsT),
+                        FirstDeathsCT = SumRoundStats(
+                            steamid64,
+                            counters => counters.FirstDeathsCT
+                        ),
                         TradeKills = GetTradeKills(steamid64),
                         Kast = GetKastRounds(steamid64),
                         Score = player.Score,
