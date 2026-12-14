@@ -982,7 +982,7 @@ namespace MatchZy
 
             // This ensures that the mp_match_restart_delay is not shorter than what is required for the GOTV recording to finish.
             // Ref: Get5
-            int restartDelay = ConVar.Find("mp_match_restart_delay")!.GetPrimitiveValue<int>();
+            int restartDelay = ConVar<int>.Find("mp_match_restart_delay")!.Value;
             int tvDelay = GetTvDelay();
             int requiredDelay = tvDelay + 15;
             int tvFlushDelay = requiredDelay;
@@ -995,7 +995,7 @@ namespace MatchZy
                 Log(
                     $"Extended mp_match_restart_delay from {restartDelay} to {requiredDelay} to ensure GOTV broadcast can finish."
                 );
-                ConVar.Find("mp_match_restart_delay")!.SetValue(requiredDelay);
+                ConVar<int>.Find("mp_match_restart_delay")!.Value = requiredDelay;
                 restartDelay = requiredDelay;
             }
             int currentMapNumber = matchConfig.CurrentMapNumber;
@@ -1370,11 +1370,10 @@ namespace MatchZy
         public bool AreTeamsPlayingSwitchedSides(int roundsPlayed)
         {
             // Handling OTs and side swaps (Referred from Get5)
-            int roundsPerHalf = ConVar.Find("mp_maxrounds")!.GetPrimitiveValue<int>() / 2;
-            int roundsPerOTHalf =
-                ConVar.Find("mp_overtime_maxrounds")!.GetPrimitiveValue<int>() / 2;
+            int roundsPerHalf = ConVar<int>.Find("mp_maxrounds")!.Value / 2;
+            int roundsPerOTHalf = ConVar<int>.Find("mp_overtime_maxrounds")!.Value / 2;
 
-            bool halftimeEnabled = ConVar.Find("mp_halftime")!.GetPrimitiveValue<bool>();
+            bool halftimeEnabled = ConVar<bool>.Find("mp_halftime")!.Value;
 
             if (!halftimeEnabled || roundsPlayed < roundsPerHalf)
             {
@@ -1807,7 +1806,9 @@ namespace MatchZy
             return false;
         }
 
+#pragma warning disable CS0618 // ConVar<T> needs the type at compile time; these cvars are typed at runtime
         public string GetConvarStringValue(ConVar? cvar)
+#pragma warning restore CS0618
         {
             try
             {
@@ -1836,7 +1837,9 @@ namespace MatchZy
             }
         }
 
+#pragma warning disable CS0618 // ConVar<T> needs the type at compile time; these cvars are typed at runtime
         public void SetConvarValue(ConVar? cvar, string value)
+#pragma warning restore CS0618
         {
             if (cvar == null)
                 return;
@@ -2134,7 +2137,7 @@ namespace MatchZy
 
         private int? GetServerPort()
         {
-            return ConVar.Find("hostport")?.GetPrimitiveValue<int>();
+            return ConVar<int>.Find("hostport")?.Value;
         }
 
         private void SendDiscordEmbed(
@@ -2192,28 +2195,28 @@ namespace MatchZy
 
         public int GetGameMode()
         {
-            var convar = ConVar.Find("game_mode");
+            var convar = ConVar<int>.Find("game_mode");
             if (convar != null)
             {
-                return convar.GetPrimitiveValue<int>();
+                return convar.Value;
             }
             return -1;
         }
 
         public int GetGameType()
         {
-            var convar = ConVar.Find("game_type");
+            var convar = ConVar<int>.Find("game_type");
             if (convar != null)
             {
-                return convar.GetPrimitiveValue<int>();
+                return convar.Value;
             }
             return -1;
         }
 
         public void SetCorrectGameMode()
         {
-            ConVar.Find("game_mode")!.SetValue(matchConfig.Wingman ? 2 : 1);
-            ConVar.Find("game_type")!.SetValue(0); // Classic GameType
+            ConVar<int>.Find("game_mode")!.Value = matchConfig.Wingman ? 2 : 1;
+            ConVar<int>.Find("game_type")!.Value = 0; // Classic GameType
         }
 
         public bool IsMapReloadRequiredForGameMode(bool wingman)

@@ -116,7 +116,7 @@ namespace MatchZy
                 2.0f,
                 () =>
                 {
-                    var hostname = ConVar.Find("hostname")?.StringValue ?? "Unknown Server";
+                    var hostname = ConVar<string>.Find("hostname")?.Value ?? "Unknown Server";
                     SendDiscordEmbed("Server has started.", hostname, HexColors.Green);
                 }
             );
@@ -492,7 +492,10 @@ namespace MatchZy
                         player = playerData[playerUserId];
                     }
 
-                    if (isMatchLive && player != null)
+                    if (player == null)
+                        return HookResult.Continue;
+
+                    if (isMatchLive)
                     {
                         string chatSide =
                             player.TeamNum == 2 ? "t"

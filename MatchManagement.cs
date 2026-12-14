@@ -506,7 +506,9 @@ namespace MatchZy
                     string cvarName = cvarData.Name;
                     string cvarValue = cvarData.Value.ToString();
 
+#pragma warning disable CS0618 // ConVar<T> needs the type at compile time; these cvars are typed at runtime
                     var cvar = ConVar.Find(cvarName);
+#pragma warning restore CS0618
                     matchConfig.ChangedCvars[cvarName] = cvarValue;
                     if (cvar != null)
                     {
